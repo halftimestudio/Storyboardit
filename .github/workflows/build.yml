@@ -23,6 +23,11 @@ jobs:
       - name: Setup Android SDK path
         run: echo "sdk.dir=$ANDROID_HOME" > DrawingApp/local.properties
 
+      - name: Fix missing launcher icons
+        run: |
+          sed -i 's/ android:icon="@mipmap\/ic_launcher"//g' DrawingApp/app/src/main/AndroidManifest.xml
+          sed -i 's/ android:roundIcon="@mipmap\/ic_launcher_round"//g' DrawingApp/app/src/main/AndroidManifest.xml
+
       - name: Generate Gradle wrapper
         working-directory: DrawingApp
         run: gradle wrapper --gradle-version 8.2
