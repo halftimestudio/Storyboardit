@@ -20,8 +20,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Setup Android SDK path
+        run: echo "sdk.dir=$ANDROID_HOME" > DrawingApp/local.properties
 
       - name: Generate Gradle wrapper
         working-directory: DrawingApp
